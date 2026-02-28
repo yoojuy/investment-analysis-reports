@@ -1,0 +1,1463 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Skills Dashboard</title>
+  <meta name="description" content="Claude Trading Skills 대시보드 — 38개 투자분석 스킬을 효율적으로 활용하세요" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <style>
+    :root {
+      --bg-primary: #0a0e1a;
+      --bg-secondary: #111827;
+      --bg-card: #1a2235;
+      --bg-card-hover: #1f2a40;
+      --border: #2a3550;
+      --text-primary: #f0f4fc;
+      --text-secondary: #8b9dc3;
+      --text-muted: #5a6d8e;
+      --accent-blue: #3b82f6;
+      --accent-purple: #8b5cf6;
+      --accent-cyan: #06b6d4;
+      --accent-green: #10b981;
+      --accent-amber: #f59e0b;
+      --accent-rose: #f43f5e;
+      --accent-orange: #f97316;
+      --accent-indigo: #6366f1;
+      --glow-blue: rgba(59, 130, 246, 0.15);
+      --glow-purple: rgba(139, 92, 246, 0.15);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* --- BG Gradient Orbs --- */
+    .bg-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      animation: float 20s ease-in-out infinite;
+    }
+
+    .bg-orb-1 {
+      width: 600px;
+      height: 600px;
+      top: -200px;
+      left: -200px;
+      background: var(--accent-blue);
+    }
+
+    .bg-orb-2 {
+      width: 500px;
+      height: 500px;
+      bottom: -150px;
+      right: -150px;
+      background: var(--accent-purple);
+      animation-delay: -7s;
+    }
+
+    .bg-orb-3 {
+      width: 400px;
+      height: 400px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: var(--accent-cyan);
+      animation-delay: -14s;
+      opacity: 0.15;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translate(0, 0);
+      }
+
+      33% {
+        transform: translate(30px, -20px);
+      }
+
+      66% {
+        transform: translate(-20px, 30px);
+      }
+    }
+
+    /* --- Layout --- */
+    .app {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* --- Header --- */
+    header {
+      padding: 40px 48px 32px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(10, 14, 26, 0.8);
+      backdrop-filter: blur(20px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-icon {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 0 24px var(--glow-blue);
+    }
+
+    .logo h1 {
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+    }
+
+    .logo h1 span {
+      color: var(--accent-blue);
+    }
+
+    .header-stats {
+      display: flex;
+      gap: 32px;
+    }
+
+    .stat {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-cyan));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 2px;
+    }
+
+    /* --- Search + Filter --- */
+    .controls {
+      padding: 24px 48px;
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .search-box {
+      flex: 1;
+      min-width: 280px;
+      position: relative;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 14px 20px 14px 48px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-size: 15px;
+      outline: none;
+      transition: border 0.3s, box-shadow 0.3s;
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px var(--glow-blue);
+    }
+
+    .search-box input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      width: 20px;
+      height: 20px;
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      padding: 10px 18px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.25s;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .pill:hover {
+      border-color: var(--accent-blue);
+      color: var(--text-primary);
+    }
+
+    .pill.active {
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      border-color: transparent;
+      color: white;
+      box-shadow: 0 0 16px var(--glow-blue);
+    }
+
+    /* --- Grid --- */
+    .grid {
+      padding: 24px 48px 64px;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+
+    /* --- Skill Card --- */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(.4, 0, .2, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--card-accent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--card-accent);
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4), 0 0 30px var(--card-glow);
+      background: var(--bg-card-hover);
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+      background: var(--card-icon-bg);
+    }
+
+    .card-title-group {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.3;
+      margin-bottom: 2px;
+    }
+
+    .card-skill-id {
+      font-size: 11px;
+      font-family: 'Menlo', 'Consolas', monospace;
+      color: var(--accent-cyan);
+      opacity: 0.7;
+      margin-bottom: 4px;
+      letter-spacing: 0.3px;
+    }
+
+    .card-category {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--card-accent);
+      font-weight: 600;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 11px;
+      padding: 4px 10px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 100px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* --- Prompt Copy --- */
+    .card-prompt {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: var(--radius-sm);
+      border: 1px dashed var(--border);
+      font-size: 12px;
+      font-family: 'Menlo', 'Consolas', monospace;
+      color: var(--accent-cyan);
+      display: none;
+      position: relative;
+      word-break: break-all;
+    }
+
+    .card.expanded .card-prompt {
+      display: block;
+    }
+
+    .card.expanded .card-desc {
+      -webkit-line-clamp: unset;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: var(--accent-blue);
+      border: none;
+      color: white;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: background 0.2s;
+    }
+
+    .copy-btn:hover {
+      background: var(--accent-purple);
+    }
+
+    /* --- Modal --- */
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 640px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 36px;
+      position: relative;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 24px;
+      cursor: pointer;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+    }
+
+    .modal-close:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-primary);
+    }
+
+    .modal h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .modal .modal-skill-id {
+      font-size: 12px;
+      font-family: 'Menlo', 'Consolas', monospace;
+      color: var(--accent-cyan);
+      opacity: 0.8;
+      margin-bottom: 6px;
+      padding: 3px 10px;
+      background: rgba(6, 182, 212, 0.1);
+      border-radius: 6px;
+      display: inline-block;
+    }
+
+    .modal .modal-cat {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      font-weight: 600;
+    }
+
+    /* --- Prompt Builder --- */
+    .prompt-builder {
+      margin-top: 24px;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .prompt-builder h3 {
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 14px;
+      color: var(--accent-amber);
+    }
+
+    .prompt-builder-row {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 12px;
+      align-items: center;
+    }
+
+    .prompt-builder-row label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      min-width: 70px;
+      font-weight: 600;
+    }
+
+    .prompt-builder-row input,
+    .prompt-builder-row select {
+      flex: 1;
+      padding: 10px 14px;
+      background: var(--bg-primary);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text-primary);
+      font-size: 14px;
+      outline: none;
+      transition: border 0.3s;
+    }
+
+    .prompt-builder-row input:focus,
+    .prompt-builder-row select:focus {
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px var(--glow-blue);
+    }
+
+    .prompt-builder-row input::placeholder {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    .prompt-preview {
+      margin-top: 12px;
+      padding: 14px 16px;
+      background: rgba(6, 182, 212, 0.08);
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      border-radius: 8px;
+      font-family: 'Menlo', 'Consolas', monospace;
+      font-size: 13px;
+      color: var(--accent-cyan);
+      line-height: 1.5;
+      word-break: break-all;
+      min-height: 44px;
+    }
+
+    .prompt-preview .preview-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 6px;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .execute-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      margin-top: 14px;
+      padding: 14px 24px;
+      background: linear-gradient(135deg, var(--accent-blue), var(--accent-purple));
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+      box-shadow: 0 4px 20px rgba(59, 130, 246, 0.3);
+    }
+
+    .execute-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(59, 130, 246, 0.5);
+    }
+
+    .execute-btn:active {
+      transform: translateY(0);
+    }
+
+    .execute-btn svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    .quick-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quick-action {
+      padding: 6px 12px;
+      background: rgba(59, 130, 246, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      border-radius: 8px;
+      font-size: 11px;
+      color: var(--accent-blue);
+      cursor: pointer;
+      transition: all 0.2s;
+      font-weight: 500;
+    }
+
+    .quick-action:hover {
+      background: rgba(59, 130, 246, 0.3);
+      color: white;
+    }
+
+    .modal-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 20px 0;
+      opacity: 0.5;
+    }
+
+    .modal p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    .modal .prompt-section {
+      margin-top: 20px;
+    }
+
+    .modal .prompt-section h3 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      color: var(--accent-cyan);
+    }
+
+    .modal .prompt-box {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      font-family: 'Menlo', 'Consolas', monospace;
+      font-size: 13px;
+      color: var(--accent-cyan);
+      cursor: pointer;
+      transition: border 0.2s;
+      position: relative;
+    }
+
+    .modal .prompt-box:hover {
+      border-color: var(--accent-blue);
+    }
+
+    /* --- No Results --- */
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-muted);
+    }
+
+    .no-results svg {
+      width: 64px;
+      height: 64px;
+      margin-bottom: 16px;
+      opacity: 0.3;
+    }
+
+    .no-results p {
+      font-size: 16px;
+    }
+
+    /* --- Toast --- */
+    .toast {
+      position: fixed;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--accent-green);
+      color: white;
+      padding: 12px 28px;
+      border-radius: 100px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 32px rgba(16, 185, 129, 0.4);
+      z-index: 999;
+      transition: transform 0.4s cubic-bezier(.4, 0, .2, 1);
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      header {
+        padding: 24px 20px 20px;
+      }
+
+      .controls {
+        padding: 16px 20px;
+      }
+
+      .grid {
+        padding: 16px 20px 48px;
+        grid-template-columns: 1fr;
+      }
+
+      .header-stats {
+        gap: 20px;
+      }
+
+      .stat-value {
+        font-size: 22px;
+      }
+    }
+
+    /* --- Scrollbar --- */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: var(--bg-primary);
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: var(--border);
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--text-muted);
+    }
+
+    /* --- Animations --- */
+    .card {
+      animation: fadeUp 0.5s ease both;
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="bg-orb bg-orb-1"></div>
+  <div class="bg-orb bg-orb-2"></div>
+  <div class="bg-orb bg-orb-3"></div>
+
+  <div class="app">
+
+    <!-- Header -->
+    <header>
+      <div class="header-top">
+        <div class="logo">
+          <div class="logo-icon">📊</div>
+          <h1>Trading <span>Skills</span> Dashboard</h1>
+        </div>
+        <div class="header-stats">
+          <div class="stat">
+            <div class="stat-value" id="totalSkills">38</div>
+            <div class="stat-label">Total Skills</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="totalCategories">8</div>
+            <div class="stat-label">Categories</div>
+          </div>
+          <div class="stat">
+            <div class="stat-value" id="visibleCount">38</div>
+            <div class="stat-label">Showing</div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Controls -->
+    <div class="controls">
+      <div class="search-box">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8" />
+          <path d="m21 21-4.3-4.3" />
+        </svg>
+        <input type="text" id="searchInput" placeholder="스킬 검색... (이름, 설명, 카테고리)">
+      </div>
+      <div class="filter-pills" id="filterPills">
+        <div class="pill active" data-cat="all">전체</div>
+      </div>
+    </div>
+
+    <!-- Grid -->
+    <div class="grid" id="skillGrid"></div>
+  </div>
+
+  <!-- Modal -->
+  <div class="modal-overlay" id="modal">
+    <div class="modal">
+      <button class="modal-close" onclick="closeModal()">✕</button>
+      <h2 id="modalTitle"></h2>
+      <div class="modal-skill-id" id="modalSkillId"></div>
+      <div class="modal-cat" id="modalCat"></div>
+      <p id="modalDesc"></p>
+
+      <!-- Prompt Builder -->
+      <div class="prompt-builder">
+        <h3>🚀 스킬 실행 요청 만들기</h3>
+        <!-- Market Toggle -->
+        <div style="display:flex;gap:4px;margin-bottom:12px">
+          <div class="quick-action" id="mktKR" onclick="switchMarket('KR')">🇰🇷 한국(KR)</div>
+          <div class="quick-action" id="mktUS" onclick="switchMarket('US')"
+            style="background:rgba(59,130,246,0.3);color:white">🇺🇸 미국(US)</div>
+        </div>
+        <div class="prompt-builder-row">
+          <label>파라미터</label>
+          <input type="text" id="builderParam" placeholder='US: TSLA, NVDA / KR: 삼성전자, SK하이닉스 (또는 종목코드 005930)'
+            oninput="updatePreview()">
+        </div>
+        <div class="prompt-builder-row">
+          <label>요청 내용</label>
+          <input type="text" id="builderAction" placeholder='예: 종합 분석해줘, 스크리닝해줘...' oninput="updatePreview()">
+        </div>
+        <div class="quick-actions" id="quickActions"></div>
+
+        <!-- Tab Switcher -->
+        <div style="display:flex;gap:4px;margin-top:16px;margin-bottom:2px">
+          <div class="quick-action" id="tabCLI" onclick="switchTab('cli')"
+            style="background:rgba(59,130,246,0.3);color:white">💻 CLI (Gemini/Claude)</div>
+          <div class="quick-action" id="tabPS" onclick="switchTab('ps')">⚡ PowerShell</div>
+        </div>
+
+        <div class="prompt-preview">
+          <div class="preview-label" id="previewLabel">📋 CLI 명령 (미리 보기)</div>
+          <div id="previewText"></div>
+        </div>
+        <button class="execute-btn" id="copyBtn" onclick="copyGeneratedPrompt()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span id="copyBtnText">클립보드에 복사하여 CLI에 붙여넣기</span>
+        </button>
+      </div>
+
+      <div class="modal-divider"></div>
+
+      <div class="prompt-section">
+        <h3>💬 기본 프롬프트 (클릭하여 복사)</h3>
+        <div class="prompt-box" id="modalPrompt" onclick="copyPrompt(this)"></div>
+      </div>
+      <div class="prompt-section" id="modalExamples"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast">✅ 프롬프트가 클립보드에 복사되었습니다!</div>
+
+  <script>
+    const SKILLS = [
+      // --- 시장 분석 (Market Analysis) ---
+      {
+        id: 'market-news-analyst', name: '시장 뉴스 분석', nameEn: 'Market News Analyst', cat: '시장 분석', catEn: 'Market Analysis',
+        icon: '📰', desc: '최근 10일간의 시장 이동 뉴스를 수집·분석하여 영향력 순위별 리포트를 생성합니다. FOMC, 지정학, 실적, 원자재 등 주요 이벤트의 시장 반응을 종합 평가합니다.',
+        prompt: '최근 10일간 주요 시장 뉴스를 분석해줘', tags: ['뉴스', 'FOMC', '지정학', '원자재'],
+        examples: ['최근 FOMC 결정이 시장에 미친 영향을 분석해줘', '이번 주 가장 임팩트 있는 시장 뉴스 Top 5를 정리해줘', '최근 메가캡 실적 발표와 시장 반응을 분석해줘', '지정학적 리스크(중동/대만) 관련 뉴스가 시장에 미치는 영향은?', '원유·금·달러 관련 최근 뉴스와 시장 영향을 요약해줘'],
+        accent: '#3b82f6', glow: 'rgba(59,130,246,0.15)'
+      },
+      {
+        id: 'market-environment-analysis', name: '시장 환경 분석', nameEn: 'Market Environment Analysis', cat: '시장 분석', catEn: 'Market Analysis',
+        icon: '🌍', desc: '현재 시장 환경(금리, 유동성, 센티먼트)을 종합적으로 분석하여 투자 환경 평가 리포트를 생성합니다.',
+        prompt: '현재 미국 시장 환경을 분석해줘', tags: ['환경', '금리', '유동성', '센티먼트'],
+        examples: ['현재 리스크온/오프 어떤 환경인지 분석해줘', '금리·유동성·센티먼트 3가지 축으로 시장 환경을 평가해줘', 'Fed의 양적긴축이 현재 유동성에 미치는 영향을 분석해줘', '공포탐욕지수와 VIX 기반 현재 센티먼트를 분석해줘', '현재 신용 스프레드와 채권 시장이 보내는 신호를 분석해줘'],
+        accent: '#06b6d4', glow: 'rgba(6,182,212,0.15)'
+      },
+      {
+        id: 'macro-regime-detector', name: '매크로 레짐 탐지', nameEn: 'Macro Regime Detector', cat: '시장 분석', catEn: 'Market Analysis',
+        icon: '🔬', desc: '현재 매크로 경제 레짐(인플레이션, 금리, 성장)을 탐지하고 투자 전략에 미치는 영향을 분석합니다.',
+        prompt: '현재 매크로 레짐을 분석해줘', tags: ['매크로', '레짐', '인플레이션', '금리'],
+        examples: ['지금 인플레이션 레짐인지 성장 레짐인지 분석해줘', '현재 골디락스/스태그플레이션/리세션 중 어떤 레짐인지 판단해줘', '과거 유사한 매크로 레짐에서 어떤 자산이 좋았는지 분석해줘', 'ISM PMI, 실업률, CPI 기반 현재 경기 국면을 진단해줘', '지금 레짐에서 최적의 섹터 로테이션 전략은?'],
+        accent: '#8b5cf6', glow: 'rgba(139,92,246,0.15)'
+      },
+      {
+        id: 'scenario-analyzer', name: '시나리오 분석', nameEn: 'Scenario Analyzer', cat: '시장 분석', catEn: 'Market Analysis',
+        icon: '🎯', desc: '다양한 시장 시나리오(강세/약세/중립)에 따른 포트폴리오 영향과 최적 포지셔닝을 분석합니다.',
+        prompt: '향후 3개월 시장 시나리오를 분석해줘', tags: ['시나리오', '확률', '전망'],
+        examples: ['금리 인하 vs 동결 시나리오별 시장 영향을 비교해줘', '트럼프 관세 확대 시나리오가 포트폴리오에 미치는 영향은?', 'S&P 500 강세(+15%)/약세(-20%)/중립 확률을 분석해줘', '중국 경기부양 시나리오별 수혜 섹터를 분석해줘', '유가 $100 돌파 vs $60 하락 시나리오를 비교해줘'],
+        accent: '#f59e0b', glow: 'rgba(245,158,11,0.15)'
+      },
+
+      // --- 기술적 분석 (Technical Analysis) ---
+      {
+        id: 'technical-analyst', name: '기술적 분석', nameEn: 'Technical Analyst', cat: '기술적 분석', catEn: 'Technical Analysis',
+        icon: '📈', desc: '차트 패턴, 이동평균, RSI, MACD, 볼린저 밴드 등 기술적 지표를 분석하여 매매 시그널을 도출합니다.',
+        prompt: 'AAPL 기술적 분석을 해줘', tags: ['차트', 'RSI', 'MACD', '지지저항'],
+        examples: ['TSLA 지지/저항 수준을 분석해줘', 'NVDA 차트 패턴과 매매 시그널을 확인해줘', 'AAPL RSI·MACD·볼린저밴드 종합 분석해줘', 'META 이동평균(50일/200일) 골든크로스 여부를 확인해줘', 'AMZN 거래량 분석과 매집/분배 패턴을 알려줘'],
+        accent: '#10b981', glow: 'rgba(16,185,129,0.15)'
+      },
+      {
+        id: 'breadth-chart-analyst', name: '시장 폭 차트 분석', nameEn: 'Breadth Chart Analyst', cat: '기술적 분석', catEn: 'Technical Analysis',
+        icon: '📊', desc: '시장 폭(breadth) 차트를 분석하여 내부 시장 건강 상태를 평가합니다. A/D 라인, 신고가/신저가 비율 등.',
+        prompt: '현재 시장 폭(breadth)을 분석해줘', tags: ['시장폭', 'AD라인', '건강도'],
+        examples: ['시장 내부 건강 상태를 주요 지표로 분석해줘', 'A/D 라인과 McClellan Oscillator를 분석해줘', '신고가/신저가 비율로 시장 폭을 평가해줘', '200일 이동평균 위 종목 비율을 확인해줘', '섹터별 시장 폭 차이를 비교 분석해줘'],
+        accent: '#10b981', glow: 'rgba(16,185,129,0.15)'
+      },
+      {
+        id: 'market-breadth-analyzer', name: '시장 폭 종합 분석', nameEn: 'Market Breadth Analyzer', cat: '기술적 분석', catEn: 'Technical Analysis',
+        icon: '📉', desc: '종합적인 시장 폭 분석을 통해 전체 시장의 참여도와 광범위한 강세/약세를 평가합니다.',
+        prompt: '시장 폭 종합 분석을 실행해줘', tags: ['폭', '참여도', '강세약세'],
+        examples: ['현재 시장이 광범위한 강세인지 소수 종목 주도인지 분석해줘', 'S&P 500 동일가중 vs 시가총액 가중 성과를 비교해줘', '현재 시장 참여도가 건전한 수준인지 평가해줘', 'Mag 7 제외 시 S&P 500 실제 성과를 분석해줘', '시장 폭 지표가 역대 고점/저점 대비 어느 수준인지 알려줘'],
+        accent: '#06b6d4', glow: 'rgba(6,182,212,0.15)'
+      },
+      {
+        id: 'uptrend-analyzer', name: '상승 추세 분석', nameEn: 'Uptrend Analyzer', cat: '기술적 분석', catEn: 'Technical Analysis',
+        icon: '🔺', desc: '종목의 상승 추세 강도, 지속 가능성, 핵심 지지선을 분석하여 추세 추종 매매의 적정성을 평가합니다.',
+        prompt: 'MSFT 상승 추세를 분석해줘', tags: ['상승추세', '모멘텀', '추세추종'],
+        examples: ['MSFT 상승 추세의 강도와 지속 가능성을 분석해줘', '현재 50일 SMA 위에서 강한 상승 추세인 종목을 찾아줘', 'NVDA 조정 시 핵심 지지선과 매수 구간을 알려줘', 'GOOGL 추세 추종 매매의 적정 진입/손절 포인트는?', '반도체 섹터 내 상승 추세 가장 강한 종목 Top 3를 알려줘'],
+        accent: '#10b981', glow: 'rgba(16,185,129,0.15)'
+      },
+
+      // --- 종목 분석 (Stock Analysis) ---
+      {
+        id: 'us-stock-analysis', name: '미국 주식 종합 분석', nameEn: 'US Stock Analysis', cat: '종목 분석', catEn: 'Stock Analysis',
+        icon: '🇺🇸', desc: '미국 주식의 펀더멘털(재무, 밸류에이션), 기술적(차트, 지표), 산업 비교 분석을 종합적으로 수행합니다.',
+        prompt: 'TSLA 주식을 종합 분석해줘', tags: ['미국주식', '펀더멘털', '밸류에이션', '기술적'],
+        examples: ['NVDA 주식을 펀더멘털+기술적+밸류에이션 종합 분석해줘', 'AAPL vs MSFT 투자 매력도를 비교 분석해줘', 'TSLA 현재 주가가 적정한지 밸류에이션 분석해줘', 'PLTR 매출 성장률과 수익성 개선 추이를 분석해줘', 'AMD vs INTC 반도체 경쟁력과 투자 포인트를 비교해줘'],
+        accent: '#3b82f6', glow: 'rgba(59,130,246,0.15)'
+      },
+      {
+        id: 'sector-analyst', name: '섹터 분석', nameEn: 'Sector Analyst', cat: '종목 분석', catEn: 'Stock Analysis',
+        icon: '🏭', desc: '특정 산업 섹터의 동향, 주요 종목, 시장 포지션, 성장 전망을 분석합니다.',
+        prompt: '반도체 섹터를 분석해줘', tags: ['섹터', '산업', '동향', '성장'],
+        examples: ['반도체 섹터 주요 종목과 성장 전망을 분석해줘', 'AI 관련 섹터(반도체/클라우드/소프트웨어) 비교 분석해줘', '에너지 섹터 내 석유 vs 신재생 투자 포인트를 비교해줘', '헬스케어 섹터 2026년 전망과 유망 종목을 분석해줘', '방산 섹터 수혜주와 리스크 요인을 정리해줘'],
+        accent: '#8b5cf6', glow: 'rgba(139,92,246,0.15)'
+      },
+      {
+        id: 'theme-detector', name: '테마 탐지', nameEn: 'Theme Detector', cat: '종목 분석', catEn: 'Stock Analysis',
+        icon: '🔍', desc: '시장의 투자 테마를 탐지하고 관련 종목, 섹터, 투자 기회를 식별합니다.',
+        prompt: '현재 주요 시장 테마를 탐지해줘', tags: ['테마', '트렌드', '기회'],
+        examples: ['현재 시장에서 가장 강한 투자 테마 Top 5를 정리해줘', 'AI 인프라 테마 관련 수혜주를 분석해줘', '온디바이스 AI 테마가 수혜를 줄 종목은?', '원전/SMR 테마의 투자 기회와 핵심 종목을 분석해줘', '우주산업 테마 관련 유망주를 찾아줘'],
+        accent: '#f97316', glow: 'rgba(249,115,22,0.15)'
+      },
+
+      // --- 스크리닝 (Screening) ---
+      {
+        id: 'canslim-screener', name: 'CAN SLIM 스크리너', nameEn: 'CAN SLIM Screener', cat: '스크리닝', catEn: 'Screening',
+        icon: '🏆', desc: '윌리엄 오닐의 CAN SLIM 전략에 기반한 종목 스크리닝. 수익 성장, 신제품, 기관 매수 등 7가지 기준으로 필터링합니다.',
+        prompt: 'CAN SLIM 기준으로 종목을 스크리닝해줘', tags: ['CANSLIM', '오닐', '성장주', '스크리닝'],
+        examples: ['CAN SLIM 7개 기준을 모두 충족하는 종목을 스크리닝해줘', 'CAN SLIM 기준 상위 10개 종목을 점수별로 랭킹해줘', '현재 시장에서 CAN SLIM 매수 적격 여부를 판단해줘', 'NVDA가 CAN SLIM 기준을 얼마나 충족하는지 평가해줘', 'CAN SLIM C(실적)+A(연간성장) 상위 종목만 필터링해줘'],
+        accent: '#f59e0b', glow: 'rgba(245,158,11,0.15)'
+      },
+      {
+        id: 'vcp-screener', name: 'VCP 패턴 스크리너', nameEn: 'VCP Screener', cat: '스크리닝', catEn: 'Screening',
+        icon: '📐', desc: 'Volatility Contraction Pattern(VCP) 패턴을 감지하여 돌파 직전의 매수 후보를 식별합니다.',
+        prompt: 'VCP 패턴이 형성된 종목을 찾아줘', tags: ['VCP', '변동성축소', '돌파', '미너비니'],
+        examples: ['현재 VCP 3차 수축 단계인 종목을 찾아줘', 'VCP 패턴이 돌파 직전인 매수 후보를 알려줘', '미너비니 기준 스테이지 2 상승 초기 종목을 찾아줘', 'VCP 패턴 + 거래량 감소가 동반된 종목을 스크리닝해줘', '최근 1개월간 VCP 돌파에 성공한 종목을 분석해줘'],
+        accent: '#10b981', glow: 'rgba(16,185,129,0.15)'
+      },
+      {
+        id: 'pead-screener', name: 'PEAD 스크리너', nameEn: 'PEAD Screener', cat: '스크리닝', catEn: 'Screening',
+        icon: '💹', desc: 'Post-Earnings Announcement Drift(PEAD) 효과를 활용한 실적 발표 후 모멘텀 종목 스크리닝.',
+        prompt: 'PEAD 모멘텀 종목을 스크리닝해줘', tags: ['PEAD', '실적', '모멘텀', '어닝드리프트'],
+        examples: ['최근 어닝 서프라이즈 후 추가 상승 가능한 종목을 찾아줘', '실적 발표 후 갭업한 종목 중 PEAD 효과가 기대되는 것은?', '어닝 서프라이즈 10% 이상 + 거래량 급증 종목을 찾아줘', '지난주 실적 발표 종목 중 드리프트 가능성이 높은 것은?', 'PEAD 효과가 역사적으로 강했던 섹터를 분석해줘'],
+        accent: '#6366f1', glow: 'rgba(99,102,241,0.15)'
+      },
+      {
+        id: 'ftd-detector', name: 'FTD 탐지', nameEn: 'Follow-Through Day Detector', cat: '스크리닝', catEn: 'Screening',
+        icon: '🚀', desc: 'Follow-Through Day(FTD) 신호를 탐지하여 시장 바닥 확인 및 랠리 시작 시점을 식별합니다.',
+        prompt: '최근 FTD 신호가 있는지 확인해줘', tags: ['FTD', '바닥', '랠리', '시장전환'],
+        examples: ['시장이 바닥을 확인했는지 FTD로 분석해줘', '최근 조정 이후 FTD(Follow-Through Day) 발생 여부를 확인해줘', '나스닥/S&P 500 각각 FTD 기준 충족 여부를 비교해줘', 'FTD 발생 후 성공률과 실패 패턴을 분석해줘', '현재 시장 조정이 얼마나 진행되었고 FTD가 임박한지 판단해줘'],
+        accent: '#f43f5e', glow: 'rgba(244,63,94,0.15)'
+      },
+      {
+        id: 'value-dividend-screener', name: '가치·배당 스크리너', nameEn: 'Value Dividend Screener', cat: '스크리닝', catEn: 'Screening',
+        icon: '💰', desc: '가치투자와 배당 성장을 결합한 스크리닝. 저평가 고배당 우량주를 발굴합니다.',
+        prompt: '저평가 고배당 우량주를 스크리닝해줘', tags: ['가치', '배당', '저평가', '우량주'],
+        examples: ['배당수익률 3% 이상 + PER 15배 이하 종목을 찾아줘', '배당킹(25년+ 연속증배) 중 저평가된 종목을 알려줘', 'FCF 대비 배당성향이 60% 미만인 안정적 고배당주를 찾아줘', 'S&P 500 내 배당수익률 상위 20개 종목을 분석해줘', '리츠(REITs) 중 가치+배당 겸비한 종목을 스크리닝해줘'],
+        accent: '#10b981', glow: 'rgba(16,185,129,0.15)'
+      },
+      {
+        id: 'dividend-growth-pullback-screener', name: '배당 성장 풀백 스크리너', nameEn: 'Dividend Growth Pullback Screener', cat: '스크리닝', catEn: 'Screening',
+        icon: '📉', desc: '배당 성장 우량주 중 일시적 주가 하락(풀백) 상태인 매수 기회를 탐지합니다.',
+        prompt: '배당성장주 중 풀백 매수 기회를 찾아줘', tags: ['배당성장', '풀백', '매수기회'],
+        examples: ['배당 10년+ 연속증배 종목 중 최근 10% 이상 하락한 것을 찾아줘', '배당 귀족주 중 52주 최저가 근처인 매수 기회를 알려줘', '최근 시장 조정으로 배당수익률이 역사적 평균 이상이 된 종목은?', '배당성장률 10%+ 종목 중 RSI 30 이하 과매도 상태인 것을 찾아줘', 'JNJ, PG, KO 등 배당킹 종목 중 현재 풀백 매수 적기인 것은?'],
+        accent: '#f59e0b', glow: 'rgba(245,158,11,0.15)'
+      },
+      {
+        id: 'pair-trade-screener', name: '페어 트레이드 스크리너', nameEn: 'Pair Trade Screener', cat: '스크리닝', catEn: 'Screening',
+        icon: '⚖️', desc: '롱-숏 페어 트레이드 기회를 발굴합니다. 상관관계가 높은 종목 쌍의 가격 괴리를 탐지합니다.',
+        prompt: '현재 페어 트레이드 기회를 찾아줘', tags: ['페어트레이드', '롱숏', '상관관계', '차익거래'],
+        examples: ['반도체 섹터 내 페어 트레이드 기회를 분석해줘', 'NVDA vs AMD 롱숏 페어 트레이드 전략을 제안해줘', 'XOM vs CVX 에너지 섹터 내 가격 괴리를 분석해줘', 'GOOGL vs META 광고 플랫폼 페어의 현재 스프레드는?', '동일 섹터 내 상관관계 높은 종목 쌍 Top 5를 찾아줘'],
+        accent: '#8b5cf6', glow: 'rgba(139,92,246,0.15)'
+      },
+      {
+        id: 'edge-candidate-agent', name: '엣지 후보 에이전트', nameEn: 'Edge Candidate Agent', cat: '스크리닝', catEn: 'Screening',
+        icon: '🎯', desc: '통계적 우위(엣지)가 있는 트레이딩 후보를 체계적으로 탐색·필터링합니다.',
+        prompt: '통계적 엣지가 있는 매매 후보를 찾아줘', tags: ['엣지', '통계', '후보', '우위'],
+        examples: ['현재 시장에서 통계적으로 유리한 엣지 종목을 찾아줘', '계절성 패턴 기반 이번 달 매수 확률 높은 종목은?', '실적 서프라이즈 + 기관매수 + 기술적 돌파 동시 충족 종목은?', '과거 데이터 기반 승률 60% 이상인 셋업을 찾아줘', '현재 시장에서 리스크/리워드 비율이 가장 좋은 트레이드는?'],
+        accent: '#06b6d4', glow: 'rgba(6,182,212,0.15)'
+      },
+
+      // --- 실적 & 캘린더 (Earnings & Calendar) ---
+      {
+        id: 'earnings-calendar', name: '실적 캘린더', nameEn: 'Earnings Calendar', cat: '실적·캘린더', catEn: 'Earnings & Calendar',
+        icon: '📅', desc: '향후 예정된 주요 기업 실적 발표 일정을 정리하고 시장 영향을 예측합니다.',
+        prompt: '이번 주 주요 실적 발표 일정을 알려줘', tags: ['실적', '캘린더', '일정', '어닝'],
+        examples: ['이번 주 주요 빅테크 실적 발표 일정을 정리해줘', '다음 주 S&P 500 실적 발표 종목과 예상 EPS를 정리해줘', '반도체 섹터 실적 일정과 시장 영향도를 정리해줘', '이번 달 가장 주목할 실적 발표 Top 10을 알려줘', 'NVDA/TSLA/AAPL 실적 발표 예정일과 시장 예상치를 알려줘'],
+        accent: '#f59e0b', glow: 'rgba(245,158,11,0.15)'
+      },
+      {
+        id: 'earnings-trade-analyzer', name: '실적 트레이드 분석', nameEn: 'Earnings Trade Analyzer', cat: '실적·캘린더', catEn: 'Earnings & Calendar',
+        icon: '💼', desc: '실적 발표 전후의 트레이딩 전략을 분석합니다. 과거 실적 반응 패턴, 옵션 전략 등.',
+        prompt: 'AAPL 실적 트레이드 전략을 분석해줘', tags: ['실적트레이드', '옵션', '전략'],
+        examples: ['NVDA 실적 발표 전후 최적 전략을 제안해줘', 'TSLA 실적 전 옵션 스트래들 전략을 분석해줘', 'AAPL 과거 8분기 실적 반응 패턴을 분석해줘', '실적 발표 전 IV(Implied Volatility) 기반 옵션 전략은?', 'AMZN 실적 서프라이즈/미스 시나리오별 대응 전략을 제안해줘'],
+        accent: '#f97316', glow: 'rgba(249,115,22,0.15)'
+      },
+      {
+        id: 'economic-calendar-fetcher', name: '경제 캘린더', nameEn: 'Economic Calendar Fetcher', cat: '실적·캘린더', catEn: 'Earnings & Calendar',
+        icon: '🗓️', desc: '주요 경제지표 발표 일정(CPI, NFP, FOMC 등)을 조회하고 시장 영향을 예측합니다.',
+        prompt: '이번 주 경제지표 발표 일정을 알려줘', tags: ['경제지표', 'CPI', 'NFP', 'FOMC'],
+        examples: ['이번 주 주요 경제지표(CPI/NFP/FOMC) 발표 일정을 정리해줘', '다음 주 경제 이벤트와 예상 영향도를 분석해줘', 'FOMC 일정과 금리 결정 예상치를 정리해줘', '이번 달 주요 경제지표 캘린더를 시간순으로 정리해줘', 'NFP 발표가 시장에 미치는 역사적 영향을 분석해줘'],
+        accent: '#3b82f6', glow: 'rgba(59,130,246,0.15)'
+      },
+
+      // --- 전략 (Strategy) ---
+      {
+        id: 'weekly-trade-strategy', name: '주간 트레이드 전략', nameEn: 'Weekly Trade Strategy', cat: '전략', catEn: 'Strategy',
+        icon: '🗓️', desc: '주간 시장 전망, 매매 전략, 관심 종목 리스트를 종합적으로 제공합니다.',
+        prompt: '이번 주 트레이드 전략을 수립해줘', tags: ['주간', '전략', '관심종목', '플랜'],
+        examples: ['이번 주 매매 계획을 수립해줘', '다음 주 시장 전망과 관심 종목 리스트를 만들어줘', '이번 주 실적/경제지표 일정 기반 트레이드 전략을 세워줘', '현재 시장 환경에서 이번 주 롱/숏 포지션을 제안해줘', '주간 전략에 적합한 진입/손절/목표가를 설정해줘'],
+        accent: '#8b5cf6', glow: 'rgba(139,92,246,0.15)'
+      },
+      {
+        id: 'options-strategy-advisor', name: '옵션 전략 어드바이저', nameEn: 'Options Strategy Advisor', cat: '전략', catEn: 'Strategy',
+        icon: '📋', desc: '시장 상황과 투자자 목표에 맞는 최적의 옵션 전략(콜/풋, 스프레드, 스트래들 등)을 추천합니다.',
+        prompt: 'TSLA 옵션 전략을 추천해줘', tags: ['옵션', '콜', '풋', '스프레드', '스트래들'],
+        examples: ['TSLA 강세 전망 시 최적 콜옵션 전략을 추천해줘', '변동성이 높을 때 적합한 콜/풋 스프레드 전략을 알려줘', 'AAPL 실적 발표 전 헤지용 옵션 전략을 설계해줘', 'NVDA 아이언콘도르 전략 수익 시뮬레이션을 해줘', '월간 수입 창출을 위한 카버드콜 전략을 제안해줘'],
+        accent: '#f43f5e', glow: 'rgba(244,63,94,0.15)'
+      },
+      {
+        id: 'edge-strategy-designer', name: '엣지 전략 설계', nameEn: 'Edge Strategy Designer', cat: '전략', catEn: 'Strategy',
+        icon: '⚙️', desc: '통계적 엣지를 기반으로 체계적인 트레이딩 전략을 설계합니다.',
+        prompt: '새로운 트레이딩 전략을 설계해줘', tags: ['엣지', '설계', '전략', '체계적'],
+        examples: ['모멘텀 기반 엣지 전략을 설계해줘', '보합적인 CAN SLIM + VCP 전략을 설계해줘', '실적 모멘텀 + 기술적 돌파 결합 전략을 만들어줘', '리버모어/평균회귀 기반 단기 트레이딩 전략을 설계해줘', '위험 대비 보상 비율 3:1 이상인 전략을 설계해줘'],
+        accent: '#6366f1', glow: 'rgba(99,102,241,0.15)'
+      },
+      {
+        id: 'edge-concept-synthesizer', name: '엣지 컨셉 종합', nameEn: 'Edge Concept Synthesizer', cat: '전략', catEn: 'Strategy',
+        icon: '🧩', desc: '여러 트레이딩 엣지 개념을 종합하여 복합적인 투자 아이디어를 도출합니다.',
+        prompt: '여러 엣지 개념을 종합한 전략을 만들어줘', tags: ['종합', '복합전략', '아이디어'],
+        examples: ['기술적+펀더멘털 엣지를 결합한 전략을 제안해줘', '복수의 엣지 개념을 결합한 다중필터 전략을 만들어줘', '계절성+실적+센티먼트 엣지를 종합한 전략은?', '강세장에서 활용할 수 있는 복합 엣지 테마를 도출해줘', '현재 시장에 맞는 3개 이상 엣지를 조합한 전략을 만들어줘'],
+        accent: '#06b6d4', glow: 'rgba(6,182,212,0.15)'
+      },
+      {
+        id: 'edge-hint-extractor', name: '엣지 힌트 추출', nameEn: 'Edge Hint Extractor', cat: '전략', catEn: 'Strategy',
+        icon: '💡', desc: '시장 데이터와 패턴에서 잠재적 트레이딩 엣지 힌트를 자동으로 추출합니다.',
+        prompt: '현재 시장에서 엣지 힌트를 추출해줘', tags: ['힌트', '패턴', '추출', '잠재'],
+        examples: ['최근 시장 데이터에서 숨겨진 엣지를 찾아줘', '차트 패턴에서 잠재적 트레이딩 기회를 추출해줘', '기관 자금 흐름에서 엣지 힌트를 발견해줘', '모멘텀/가치/배당 상호작용에서 엣지를 도출해줘', '옵션 시장 데이터에서 스마트마니 힐트를 추출해줘'],
+        accent: '#f59e0b', glow: 'rgba(245,158,11,0.15)'
+      },
+      {
+        id: 'strategy-pivot-designer', name: '전략 전환점 설계', nameEn: 'Strategy Pivot Designer', cat: '전략', catEn: 'Strategy',
+        icon: '🔄', desc: '시장 환경 변화에 따른 전략 전환점(pivot)을 설계하고 적응 전략을 수립합니다.',
+        prompt: '전략 전환점을 설계해줘', tags: ['전환점', '적응', '피봇'],
+        examples: ['시장 환경 전환 시 어떻게 전략을 조정할지 설계해줘', '강세→약세 전환 시 포지션 조정 전략을 수립해줘', '금리인상→금리인하 전환 시 섹터 로테이션 전략은?', 'VIX 급등 시 자동 포트폴리오 조정 규칙을 설계해줘', '경기침체 진입 시 방어적 전략으로 전환하는 피봇 포인트를 설정해줘'],
+        accent: '#f43f5e', glow: 'rgba(244,63,94,0.15)'
+      },
+      {
+        id: 'stanley-druckenmiller-investment', name: '드러켄밀러 투자전략', nameEn: 'Druckenmiller Investment', cat: '전략', catEn: 'Strategy',
+        icon: '🧠', desc: '스탠리 드러켄밀러의 글로벌 매크로 투자 전략을 적용합니다. 매크로 테마, 집중 투자, 손절 규율.',
+        prompt: '드러켄밀러 스타일로 투자 전략을 수립해줘', tags: ['드러켄밀러', '매크로', '집중투자'],
+        examples: ['현재 시장에서 드러켄밀러식 매크로 트레이드를 제안해줘', '드러켄밀러 원칙으로 현재 가장 높은 확신도 베팅을 찾아줘', '글로벌 매크로 테마와 집중 투자 종목을 선정해줘', '통화 전망 기반 드러켄밀러 스타일 FX 트레이드를 제안해줘', '대담한 손절 + 대담한 진입 전략을 현재 시장에 적용해줘'],
+        accent: '#8b5cf6', glow: 'rgba(139,92,246,0.15)'
+      },
+
+      // --- 포트폴리오 & 리스크 (Portfolio & Risk) ---
+      {
+        id: 'portfolio-manager', name: '포트폴리오 매니저', nameEn: 'Portfolio Manager', cat: '포트폴리오·리스크', catEn: 'Portfolio & Risk',
+        icon: '💼', desc: '포트폴리오 구성, 리밸런싱, 자산배분 최적화, 리스크 관리 전략을 종합적으로 제공합니다.',
+        prompt: '내 포트폴리오를 분석하고 리밸런싱해줘', tags: ['포트폴리오', '리밸런싱', '자산배분'],
+        examples: ['AAPL 30%, NVDA 20%, MSFT 15% 포트폴리오를 분석해줘', '현재 포트폴리오의 섹터 편중도와 리밸런싱 제안을 해줘', '최적의 샤프비율을 갖는 자산배분을 설계해줘', '주식 60% / 채권 30% / 대체자산 10% 포트폴리오를 곀토해줘', '월간 수익률과 최대드로다운을 분석해줘'],
+        accent: '#3b82f6', glow: 'rgba(59,130,246,0.15)'
+      },
+      {
+        id: 'backtest-expert', name: '백테스트 전문가', nameEn: 'Backtest Expert', cat: '포트폴리오·리스크', catEn: 'Portfolio & Risk',
+        icon: '🧪', desc: '트레이딩 전략의 과거 성과를 백테스트하고 통계적 유효성을 검증합니다.',
+        prompt: '내 전략을 백테스트해줘', tags: ['백테스트', '검증', '통계', '성과'],
+        examples: ['RSI 과매도 매수 전략을 최근 5년 데이터로 백테스트해줘', '이동평균 골든크로스 매수 전략 승률을 검증해줘', 'VCP 패턴 돌파 매수 전략의 역사적 성과를 분석해줘', 'CAN SLIM 전략 vs 바이앤드홀드 전략 성과를 비교해줘', '실적 서프라이즈 후 3일 보유 전략을 백테스트해줘'],
+        accent: '#f97316', glow: 'rgba(249,115,22,0.15)'
+      },
+      {
+        id: 'market-top-detector', name: '시장 고점 탐지', nameEn: 'Market Top Detector', cat: '포트폴리오·리스크', catEn: 'Portfolio & Risk',
+        icon: '⚠️', desc: '시장 고점(버블) 징후를 다각도로 탐지합니다. 밸류에이션, 센티먼트, 기술적 지표 종합 분석.',
+        prompt: '현재 시장이 고점인지 분석해줘', tags: ['고점', '버블', '과열', '경고'],
+        examples: ['현재 시장에 고점 징후가 있는지 체크해줘', '힌든버그 지표로 시장 위험 수준을 진단해줘', '레버리지 수준과 마진론 데이터로 고점 위험을 평가해줘', '소매투자 내거래 매수 급등이 고점 신호인지 분석해줘', '과거 시장 고점에서 나타난 공통 패턴을 현재와 비교해줘'],
+        accent: '#f43f5e', glow: 'rgba(244,63,94,0.15)'
+      },
+      {
+        id: 'us-market-bubble-detector', name: '미국 시장 버블 탐지', nameEn: 'US Market Bubble Detector', cat: '포트폴리오·리스크', catEn: 'Portfolio & Risk',
+        icon: '🫧', desc: '미국 시장의 버블 여부를 다양한 지표(쉴러 PE, 버핏 지표, 마진 대출 등)로 평가합니다.',
+        prompt: '미국 시장 버블 여부를 분석해줘', tags: ['버블', '쉴러PE', '과열', '경고'],
+        examples: ['현재 S&P 500이 버블 상태인지 분석해줘', '쉰러 PE·버핫지표·마진대출 등 버블 지표를 종합 평가해줘', '현재 시장 밸류에이션등급이 2000년/2021년과 비교해 어떤지 분석해줘', 'AI 버블 논쟁의 근거와 현재 상황을 분석해줘', '버블 위험도 점수(0-100)로 현재를 평가해줘'],
+        accent: '#f43f5e', glow: 'rgba(244,63,94,0.15)'
+      },
+      {
+        id: 'institutional-flow-tracker', name: '기관 자금 흐름 추적', nameEn: 'Institutional Flow Tracker', cat: '포트폴리오·리스크', catEn: 'Portfolio & Risk',
+        icon: '🏦', desc: '기관투자자의 자금 흐름, 포지션 변화, 13F 공시 데이터를 추적·분석합니다.',
+        prompt: '최근 기관 자금 흐름을 분석해줘', tags: ['기관', '자금흐름', '13F', '포지션'],
+        examples: ['NVDA에 대한 기관 투자자 포지션 변화를 분석해줘', '최근 13F 공시에서 대형 기관들의 주요 매수/매도 종목을 정리해줘', '워렌 버핫의 최근 포트폴리오 변화를 분석해줘', 'ETF 자금 유입/유출 트렌드로 섹터별 선호도를 분석해줘', '기관들이 최근 가장 많이 매집한 종목 Top 10을 알려줘'],
+        accent: '#6366f1', glow: 'rgba(99,102,241,0.15)'
+      },
+
+      // --- 배당 관리 (Dividend Management) ---
+      {
+        id: 'kanchi-dividend-sop', name: '배당 투자 SOP', nameEn: 'Dividend SOP', cat: '배당 관리', catEn: 'Dividend',
+        icon: '📘', desc: '체계적인 배당 투자 표준운영절차(SOP)를 제공합니다. 종목 선정, 매수 시점, 배당 재투자 전략.',
+        prompt: '배당 투자 SOP를 실행해줘', tags: ['배당', 'SOP', '표준절차', '재투자'],
+        examples: ['배당 포트폴리오를 체계적으로 구축하는 방법을 알려줘', '배당 SOP 절차에 따라 종목 선정 기준을 안내해줘', '매월 배당금 재투자 전략을 설정해줘', '배당 ETF vs 개별주 조합의 장단점을 비교해줘', '월 50만원 배당 수입을 목표로 한 포트폴리오를 설계해줘'],
+        accent: '#10b981', glow: 'rgba(16,185,129,0.15)'
+      },
+      {
+        id: 'kanchi-dividend-review-monitor', name: '배당 리뷰 모니터', nameEn: 'Dividend Review Monitor', cat: '배당 관리', catEn: 'Dividend',
+        icon: '👁️', desc: '보유 배당주의 실적, 배당금 변화, 재무 건전성을 정기적으로 모니터링합니다.',
+        prompt: '배당 포트폴리오를 리뷰해줘', tags: ['배당리뷰', '모니터링', '건전성'],
+        examples: ['내 배당주들의 최근 실적과 배당 변화를 점검해줘', '보유 배당주 중 배당금 삭감 위험이 있는 종목을 체크해줘', '배당 성장률이 둘화된 종목을 식별해줘', 'FCF/순이익 대비 배당성향 안정성을 모니터링해줘', '분기별 배당금 vs 예상치 비교 리포트를 제공해줘'],
+        accent: '#f59e0b', glow: 'rgba(245,158,11,0.15)'
+      },
+      {
+        id: 'kanchi-dividend-us-tax-accounting', name: '미국 배당 세금 회계', nameEn: 'US Dividend Tax Accounting', cat: '배당 관리', catEn: 'Dividend',
+        icon: '🧾', desc: '미국 배당 소득에 대한 세금 처리, 원천징수, 세금 신고 가이드를 제공합니다.',
+        prompt: '미국 배당 세금 처리를 도와줘', tags: ['세금', '원천징수', '배당소득', '회계'],
+        examples: ['미국 배당 소득의 한국 세금 처리를 설명해줘', '배당 원천징수 세율(15%/30%) 적용 방법을 알려줘', 'W-8BEN 양식 작성 방법을 가이드해줘', '배당 외국세액공제 신청 절차를 안내해줘', '월별 배당 소득의 종합소득세 신고 방법을 안내해줘'],
+        accent: '#f97316', glow: 'rgba(249,115,22,0.15)'
+      },
+
+      // --- 스킬 관리 (Skill Management) ---
+      {
+        id: 'dual-axis-skill-reviewer', name: '스킬 리뷰어', nameEn: 'Dual-Axis Skill Reviewer', cat: '스킬 관리', catEn: 'Management',
+        icon: '🔧', desc: '등록된 스킬들의 품질, 효과성, 개선점을 체계적으로 리뷰하고 평가합니다.',
+        prompt: '등록된 스킬들을 리뷰해줘', tags: ['리뷰', '품질', '개선', '관리'],
+        examples: ['가장 효과적인 스킬 Top 5를 평가해줘', '각 스킬의 품질과 개선점을 위워링해줘', '사용 빈도가 낮은 스킬을 식별하고 개선 방안을 제안해줘', '스킬간 중복 기능을 찾아서 통합 방안을 제안해줘', '새로 추가하면 좋을 스킬 전략을 제안해줘'],
+        accent: '#8b5cf6', glow: 'rgba(139,92,246,0.15)'
+      },
+    ];
+
+    // Collect unique categories for pills
+    const categories = [...new Set(SKILLS.map(s => s.cat))];
+    const pillContainer = document.getElementById('filterPills');
+    categories.forEach(cat => {
+      const pill = document.createElement('div');
+      pill.className = 'pill';
+      pill.dataset.cat = cat;
+      pill.textContent = cat;
+      pillContainer.appendChild(pill);
+    });
+
+    // Render cards
+    function renderCards(skills) {
+      const grid = document.getElementById('skillGrid');
+      grid.innerHTML = '';
+      if (skills.length === 0) {
+        grid.innerHTML = `<div class="no-results"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><p>검색 결과가 없습니다</p></div>`;
+      }
+      skills.forEach((s, i) => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.style.cssText = `--card-accent:${s.accent};--card-glow:${s.glow};--card-icon-bg:${s.glow};animation-delay:${i * 0.04}s`;
+        card.innerHTML = `
+      <div class="card-header">
+        <div class="card-icon">${s.icon}</div>
+        <div class="card-title-group">
+          <div class="card-title">${s.name}</div>
+          <div class="card-skill-id">${s.id}</div>
+          <div class="card-category" style="color:${s.accent}">${s.cat}</div>
+        </div>
+      </div>
+      <div class="card-desc">${s.desc}</div>
+      <div class="card-tags">${s.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    `;
+        card.addEventListener('click', () => openModal(s));
+        grid.appendChild(card);
+      });
+      document.getElementById('visibleCount').textContent = skills.length;
+    }
+
+    // Filter + Search
+    let activeFilter = 'all';
+    function filterAndSearch() {
+      const query = document.getElementById('searchInput').value.toLowerCase();
+      let filtered = SKILLS;
+      if (activeFilter !== 'all') {
+        filtered = filtered.filter(s => s.cat === activeFilter);
+      }
+      if (query) {
+        filtered = filtered.filter(s =>
+          s.name.toLowerCase().includes(query) ||
+          s.nameEn.toLowerCase().includes(query) ||
+          s.desc.toLowerCase().includes(query) ||
+          s.cat.toLowerCase().includes(query) ||
+          s.tags.some(t => t.includes(query)) ||
+          s.prompt.toLowerCase().includes(query)
+        );
+      }
+      renderCards(filtered);
+    }
+
+    // Pill clicks
+    document.getElementById('filterPills').addEventListener('click', e => {
+      if (!e.target.classList.contains('pill')) return;
+      document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      e.target.classList.add('active');
+      activeFilter = e.target.dataset.cat;
+      filterAndSearch();
+    });
+    document.getElementById('searchInput').addEventListener('input', filterAndSearch);
+
+    // --- Modal + Prompt Builder ---
+    let currentSkill = null;
+    const SKILL_BASE_PATH = 'c:\\Users\\yooju\\Documents\\투자분석\\claude-trading-skills\\skills';
+
+    // Quick action templates per category + market
+    let activeMarket = 'US';
+
+    // Korean stock name → code registry
+    const KR_STOCKS = {
+      '삼성전자': '005930', 'SK하이닉스': '000660', '현대자동차': '005380',
+      '삼성바이오로직스': '207940', 'LG에너지솔루션': '373220', 'NAVER': '035420',
+      '카카오': '035720', '삼성SDI': '006400', 'LG화학': '051910', '포스코홀딩스': '005490',
+      '셀트리온': '068270', '현대모비스': '012330', '기아': '000270', 'KB금융': '105560',
+      '신한지주': '055550', '삼성물산': '028260', '하나금융지주': '086790', 'LG전자': '066570',
+      '한국전력': '015760', '삼성생명': '032830', 'SK이노베이션': '096770', 'HD현대중공업': '329180',
+      '카카오뱅크': '323410', '크래프톤': '259960', '에코프로비엠': '247540',
+    };
+
+    const QUICK_ACTIONS = {
+      US: {
+        '시장 분석': ['현재 시장 분석해줘', '최근 10일 분석', '리스크 평가해줘'],
+        '기술적 분석': ['TSLA', 'NVDA', 'AAPL', 'MSFT', 'META', '기술적 분석해줘'],
+        '종목 분석': ['TSLA', 'NVDA', 'AAPL', 'MSFT', '종합 분석해줘', '섹터 분석해줘'],
+        '스크리닝': ['스크리닝해줘', '상위 종목 찾아줘', '조건 필터링해줘'],
+        '실적·캘린더': ['이번 주 실적 일정', '경제지표 일정', '실적 트레이드 분석'],
+        '전략': ['전략 수립해줘', '옵션 전략 추천', '엣지 분석해줘'],
+        '포트폴리오·리스크': ['포트폴리오 분석', '백테스트해줘', '리스크 평가'],
+        '배당 관리': ['배당 포트폴리오 리뷰', '고배당 종목', '세금 처리 도와줘'],
+        '스킬 관리': ['스킬 리뷰해줘', '효과성 평가'],
+      },
+      KR: {
+        '시장 분석': ['현재 한국 시장 분석해줘', 'KOSPI 전망 분석', 'KOSDAQ 분석해줘'],
+        '기술적 분석': ['삼성전자', 'SK하이닉스', '현대자동차', 'NAVER', '카카오', '기술적 분석해줘'],
+        '종목 분석': ['삼성전자', 'SK하이닉스', '삼성바이오로직스', 'LG에너지솔루션', '기아', '종합 분석해줘'],
+        '스크리닝': ['KOSPI 스크리닝해줘', 'KOSDAQ 성장주 찾아줘', '한국 시장 필터링'],
+        '실적·캘린더': ['한국 기업 실적 일정', '삼성전자 실적 분석', '한국 경제지표 일정'],
+        '전략': ['한국 시장 전략 수립', 'KOSPI 옵션 전략', '한국 주식 엣지 분석'],
+        '포트폴리오·리스크': ['한국 주식 포트폴리오 분석', '한국 시장 리스크 평가', '한미 분산투자'],
+        '배당 관리': ['한국 고배당주 리뷰', '국내 배당킹 종목', '한국 배당세 정리'],
+        '스킬 관리': ['스킬 리뷰해줘', '효과성 평가'],
+      }
+    };
+
+    function openModal(s) {
+      currentSkill = s;
+      const m = document.getElementById('modal');
+      document.getElementById('modalTitle').textContent = `${s.icon} ${s.name}`;
+      document.getElementById('modalSkillId').textContent = s.id;
+      document.getElementById('modalCat').textContent = `${s.catEn} · ${s.cat}`;
+      document.getElementById('modalCat').style.color = s.accent;
+      document.getElementById('modalDesc').textContent = s.desc;
+      document.getElementById('modalPrompt').textContent = s.prompt;
+
+      // Reset builder inputs
+      document.getElementById('builderParam').value = '';
+      document.getElementById('builderAction').value = '';
+
+      // Quick actions
+      renderQuickActions(s);
+
+      // Update preview
+      updatePreview();
+
+      // Examples
+      const exDiv = document.getElementById('modalExamples');
+      if (s.examples && s.examples.length) {
+        exDiv.innerHTML = `<h3>📋 사용 예시 (클릭하여 복사)</h3>` +
+          s.examples.map(e => `<div class="prompt-box" onclick="copyPrompt(this)" style="margin-bottom:8px">${e}</div>`).join('');
+      } else {
+        exDiv.innerHTML = '';
+      }
+      m.classList.add('active');
+
+      // Focus on param input
+      setTimeout(() => document.getElementById('builderParam').focus(), 300);
+    }
+
+    function renderQuickActions(s) {
+      const qaDiv = document.getElementById('quickActions');
+      const marketActions = QUICK_ACTIONS[activeMarket] || QUICK_ACTIONS['US'];
+      const actions = marketActions[s.cat] || ['분석해줘'];
+
+      if (activeMarket === 'KR') {
+        qaDiv.innerHTML = actions.map(a => {
+          const code = KR_STOCKS[a];
+          if (code) {
+            // Korean stock: show name prominently, code as small badge
+            return `<div class="quick-action" onclick="insertQuickAction('${a.replace(/'/g, "\\'")}')" style="position:relative">
+              ${a} <span style="font-size:10px;opacity:0.5;margin-left:2px">${code}</span>
+            </div>`;
+          }
+          return `<div class="quick-action" onclick="insertQuickAction('${a.replace(/'/g, "\\'")}')">${a}</div>`;
+        }).join('');
+      } else {
+        qaDiv.innerHTML = actions.map(a =>
+          `<div class="quick-action" onclick="insertQuickAction('${a.replace(/'/g, "\\'")}')">${a}</div>`
+        ).join('');
+      }
+    }
+
+    function switchMarket(market) {
+      activeMarket = market;
+      const mktUS = document.getElementById('mktUS');
+      const mktKR = document.getElementById('mktKR');
+      if (market === 'US') {
+        mktUS.style.background = 'rgba(59,130,246,0.3)'; mktUS.style.color = 'white';
+        mktKR.style.background = ''; mktKR.style.color = '';
+      } else {
+        mktKR.style.background = 'rgba(59,130,246,0.3)'; mktKR.style.color = 'white';
+        mktUS.style.background = ''; mktUS.style.color = '';
+      }
+      if (currentSkill) renderQuickActions(currentSkill);
+    }
+
+    function insertQuickAction(text) {
+      const paramInput = document.getElementById('builderParam');
+      const actionInput = document.getElementById('builderAction');
+      // US ticker (TSLA), or KR stock name (삼성전자) in registry
+      if (/^[A-Z]{1,5}$/.test(text) || KR_STOCKS[text]) {
+        paramInput.value = text;
+      } else {
+        actionInput.value = text;
+      }
+      updatePreview();
+    }
+
+    let activeTab = 'cli';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      const tabCLI = document.getElementById('tabCLI');
+      const tabPS = document.getElementById('tabPS');
+      const label = document.getElementById('previewLabel');
+      const btnText = document.getElementById('copyBtnText');
+      if (tab === 'cli') {
+        tabCLI.style.background = 'rgba(59,130,246,0.3)'; tabCLI.style.color = 'white';
+        tabPS.style.background = ''; tabPS.style.color = '';
+        label.textContent = '📋 CLI 명령 (미리 보기)';
+        btnText.textContent = '클립보드에 복사하여 CLI에 붙여넣기';
+      } else {
+        tabPS.style.background = 'rgba(59,130,246,0.3)'; tabPS.style.color = 'white';
+        tabCLI.style.background = ''; tabCLI.style.color = '';
+        label.textContent = '⚡ PowerShell 명령 (미리 보기)';
+        btnText.textContent = '클립보드에 복사하여 PowerShell에 붙여넣기';
+      }
+      updatePreview();
+    }
+
+    function updatePreview() {
+      if (!currentSkill) return;
+      const param = document.getElementById('builderParam').value.trim();
+      const action = document.getElementById('builderAction').value.trim();
+
+      let prompt;
+      if (activeTab === 'cli') {
+        const skillPath = `@[${SKILL_BASE_PATH}\\${currentSkill.id}]`;
+        prompt = skillPath;
+        if (param) prompt += ` "${param}"`;
+        if (action) {
+          prompt += ` ${action}`;
+        } else if (!param) {
+          prompt += ` ${currentSkill.prompt}`;
+        }
+      } else {
+        prompt = `.\\run-skill.ps1 -Skill "${currentSkill.id}"`;
+        if (param) prompt += ` -Param "${param}"`;
+        if (action) prompt += ` -Action "${action}"`;
+      }
+
+      document.getElementById('previewText').textContent = prompt;
+    }
+
+    function copyGeneratedPrompt() {
+      const text = document.getElementById('previewText').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        if (activeTab === 'cli') {
+          showToast('✅ CLI(Gemini/Claude)에 Ctrl+V로 붙여넣으세요!');
+        } else {
+          showToast('✅ PowerShell에 Ctrl+V로 붙여넣으세요!');
+        }
+      });
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+      currentSkill = null;
+    }
+    document.getElementById('modal').addEventListener('click', e => {
+      if (e.target === e.currentTarget) closeModal();
+    });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    // Copy
+    function copyPrompt(el) {
+      navigator.clipboard.writeText(el.textContent).then(() => {
+        showToast('✅ 프롬프트가 클립보드에 복사되었습니다!');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2500);
+    }
+
+    // Initial render
+    renderCards(SKILLS);
+    document.getElementById('totalCategories').textContent = categories.length;
+  </script>
+</body>
+
+</html>

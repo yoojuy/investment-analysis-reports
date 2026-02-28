@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SK하이닉스 (000660) 종합 분석 리포트 | 2026-02-28</title>
+    <meta name="description" content="SK하이닉스(000660.KS) 종합 분석 — 펀더멘털, 기술적 분석, 밸류에이션, HBM 사업 분석">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --surface: #111827;
+            --surface2: #1a2237;
+            --border: rgba(255, 255, 255, 0.06);
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #3b82f6;
+            --accent2: #8b5cf6;
+            --green: #10b981;
+            --green-bg: rgba(16, 185, 129, 0.1);
+            --red: #ef4444;
+            --red-bg: rgba(239, 68, 68, 0.1);
+            --yellow: #f59e0b;
+            --yellow-bg: rgba(245, 158, 11, 0.1);
+            --cyan: #06b6d4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0f172a, #1e1b4b 50%, #0f172a);
+            border-bottom: 1px solid var(--border);
+            padding: 48px 0 40px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(59, 130, 246, 0.08), transparent 50%), radial-gradient(circle at 70% 30%, rgba(139, 92, 246, 0.06), transparent 50%);
+            pointer-events: none
+        }
+
+        .container {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 24px;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--green);
+            letter-spacing: 0.5px;
+            margin-bottom: 20px
+        }
+
+        .badge .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1
+            }
+
+            50% {
+                opacity: 0.4
+            }
+        }
+
+        .stock-name {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px
+        }
+
+        .stock-code {
+            font-size: 16px;
+            color: var(--text-dim);
+            margin-bottom: 24px
+        }
+
+        .meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted)
+        }
+
+        .meta-item span {
+            color: var(--text-dim);
+            font-weight: 500
+        }
+
+        .trend-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            background: var(--green-bg);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.2)
+        }
+
+        .body {
+            max-width: 920px;
+            margin: 0 auto;
+            padding: 40px 24px 80px
+        }
+
+        .section {
+            margin-bottom: 36px
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .section-num {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            flex-shrink: 0
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fff
+        }
+
+        .section p {
+            color: var(--text-dim);
+            font-size: 14.5px;
+            margin-bottom: 12px
+        }
+
+        /* Executive Summary */
+        .exec-summary {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(59, 130, 246, 0.06));
+            border: 1px solid rgba(16, 185, 129, 0.15);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 36px
+        }
+
+        .exec-summary h2 {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 16px
+        }
+
+        .exec-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-bottom: 20px
+        }
+
+        @media(max-width:600px) {
+            .exec-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .exec-item {
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center
+        }
+
+        .exec-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            margin-bottom: 4px
+        }
+
+        .exec-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff
+        }
+
+        .exec-value.buy {
+            color: var(--green)
+        }
+
+        .exec-value.target {
+            color: var(--accent)
+        }
+
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+            margin-bottom: 12px
+        }
+
+        th {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-dim)
+        }
+
+        tr:last-child td {
+            border-bottom: none
+        }
+
+        .highlight {
+            color: #fff;
+            font-weight: 600
+        }
+
+        .green {
+            color: var(--green)
+        }
+
+        .red {
+            color: var(--red)
+        }
+
+        .yellow {
+            color: var(--yellow)
+        }
+
+        .badge-sm {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600
+        }
+
+        .badge-buy {
+            background: var(--green-bg);
+            color: var(--green)
+        }
+
+        .badge-sell {
+            background: var(--red-bg);
+            color: var(--red)
+        }
+
+        .badge-hold {
+            background: var(--yellow-bg);
+            color: var(--yellow)
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px
+        }
+
+        @media(max-width:600px) {
+            .levels-grid {
+                grid-template-columns: 1fr
+            }
+        }
+
+        .level-card {
+            background: var(--surface2);
+            border-radius: 10px;
+            padding: 16px
+        }
+
+        .level-card h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px
+        }
+
+        .level-card.support h4 {
+            color: var(--green)
+        }
+
+        .level-card.resistance h4 {
+            color: var(--red)
+        }
+
+        .level-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border)
+        }
+
+        .level-item:last-child {
+            border-bottom: none
+        }
+
+        .level-price {
+            font-weight: 700;
+            font-size: 14px;
+            min-width: 110px
+        }
+
+        .support .level-price {
+            color: var(--green)
+        }
+
+        .resistance .level-price {
+            color: var(--red)
+        }
+
+        .level-desc {
+            color: var(--text-muted);
+            font-size: 12px
+        }
+
+        .scenario {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .scenario::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%
+        }
+
+        .scenario.bull::before {
+            background: var(--green)
+        }
+
+        .scenario.bear::before {
+            background: var(--red)
+        }
+
+        .scenario-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px
+        }
+
+        .scenario-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff
+        }
+
+        .bullet {
+            list-style: none;
+            padding: 0
+        }
+
+        .bullet li {
+            position: relative;
+            padding: 5px 0 5px 18px;
+            font-size: 13px;
+            color: var(--text-dim)
+        }
+
+        .bullet li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 12px;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%
+        }
+
+        .chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface2);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-dim);
+            margin: 4px 4px 4px 0
+        }
+
+        .chip strong {
+            color: #fff
+        }
+
+        .disclaimer {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.8
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            color: var(--text-muted);
+            font-size: 12px;
+            border-top: 1px solid var(--border)
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <div class="container">
+            <div class="badge"><span class="dot"></span>COMPREHENSIVE ANALYSIS REPORT</div>
+            <div class="stock-name">SK하이닉스</div>
+            <div class="stock-code">000660.KS · KOSPI · 반도체 (메모리/HBM)</div>
+            <div class="meta">
+                <div class="meta-item">📅 <span>2026-02-28</span></div>
+                <div class="meta-item">💰 <span>₩1,061,000</span></div>
+                <div class="meta-item">🤖 <span>AI Comprehensive Analyst</span></div>
+                <div class="meta-item"><span class="trend-badge">📈 BUY · 목표가 ₩1,250,000</span></div>
+            </div>
+        </div>
+    </header>
+
+    <main class="body">
+
+        <!-- Executive Summary -->
+        <div class="exec-summary">
+            <h2>📌 Executive Summary</h2>
+            <div class="exec-grid">
+                <div class="exec-item">
+                    <div class="exec-label">투자의견</div>
+                    <div class="exec-value buy">매수 (BUY)</div>
+                </div>
+                <div class="exec-item">
+                    <div class="exec-label">목표가</div>
+                    <div class="exec-value target">₩1,250,000</div>
+                </div>
+                <div class="exec-item">
+                    <div class="exec-label">Upside</div>
+                    <div class="exec-value green">+17.8%</div>
+                </div>
+            </div>
+            <p>SK하이닉스는 AI 반도체 슈퍼사이클의 최대 수혜주로, HBM 시장 점유율 50%+(HBM4 70% 전망)를 확보했습니다. Q4 2025 사상 최대 실적(영업이익률 58%)을 기록했으며,
+                2026년 Forward PER 6~7배로 실적 대비 극도의 저평가 상태입니다.</p>
+        </div>
+
+        <!-- 1. Fundamental -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">1</div>
+                <h2 class="section-title">Fundamental Analysis</h2>
+            </div>
+
+            <div class="card">
+                <div class="card-title">📊 연간 실적 추이</div>
+                <table>
+                    <tr>
+                        <th>지표</th>
+                        <th>2024년</th>
+                        <th>2025년</th>
+                        <th>변동률</th>
+                    </tr>
+                    <tr>
+                        <td class="highlight">매출액</td>
+                        <td>66.2조 원</td>
+                        <td>97.1조 원</td>
+                        <td class="green">+46.7%</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">영업이익</td>
+                        <td>23.5조 원</td>
+                        <td>47.2조 원</td>
+                        <td class="green">+100.8%</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">영업이익률</td>
+                        <td>35.5%</td>
+                        <td>48.6%</td>
+                        <td class="green">+13.1%p</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">순이익</td>
+                        <td>18.6조 원</td>
+                        <td>38.3조 원</td>
+                        <td class="green">+105.9%</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🏆 Q4 2025 사상 최대 실적</div>
+                <table>
+                    <tr>
+                        <th>지표</th>
+                        <th>Q4 2025</th>
+                        <th>QoQ</th>
+                        <th>YoY</th>
+                    </tr>
+                    <tr>
+                        <td class="highlight">매출</td>
+                        <td>32.8조 원</td>
+                        <td class="green">+34%</td>
+                        <td class="green">+66%</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">영업이익</td>
+                        <td>19.2조 원</td>
+                        <td class="green">+68%</td>
+                        <td class="green">+137%</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">영업이익률</td>
+                        <td style="color:var(--green);font-weight:800;font-size:16px">58%</td>
+                        <td class="green">+11%p</td>
+                        <td class="green">+18%p</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">HBM 비중</td>
+                        <td>DRAM 매출의 40%+</td>
+                        <td>-</td>
+                        <td class="green">2배↑</td>
+                    </tr>
+                </table>
+                <div class="chip">💡 <strong>Q4 OPM 58%</strong> = TSMC(54%) 능가, 반도체 세계 최고 수준</div>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🔮 2026년 실적 전망 (컨센서스)</div>
+                <table>
+                    <tr>
+                        <th>지표</th>
+                        <th>2026E</th>
+                        <th>YoY</th>
+                    </tr>
+                    <tr>
+                        <td class="highlight">매출액</td>
+                        <td>136~150조 원</td>
+                        <td class="green">+40~55%</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">영업이익</td>
+                        <td>100~158조 원</td>
+                        <td class="green">+112~235%</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">영업이익률</td>
+                        <td style="color:var(--green);font-weight:700">60%+</td>
+                        <td class="green">+12%p+</td>
+                    </tr>
+                </table>
+            </div>
+
+            <div class="card">
+                <div class="card-title">🧠 HBM 사업 핵심</div>
+                <table>
+                    <tr>
+                        <th>항목</th>
+                        <th>현황</th>
+                    </tr>
+                    <tr>
+                        <td class="highlight">HBM3E 12단</td>
+                        <td>양산 중, GPU당 탑재량 확대</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">HBM4</td>
+                        <td>고객 요청 물량 양산 개시</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">시장 점유율</td>
+                        <td class="green">50%+ (HBM4: 70% UBS 전망)</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">경쟁 우위</td>
+                        <td>HBM3E+HBM4 동시 안정 공급 유일 기업</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">주요 고객</td>
+                        <td>NVIDIA, AMD, Microsoft, Google</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 2. Valuation -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">2</div>
+                <h2 class="section-title">Valuation Analysis</h2>
+            </div>
+            <div class="card">
+                <table>
+                    <tr>
+                        <th>지표</th>
+                        <th>Trailing</th>
+                        <th>Forward 2026E</th>
+                        <th>업종 평균</th>
+                    </tr>
+                    <tr>
+                        <td class="highlight">PER</td>
+                        <td>38.3배</td>
+                        <td style="color:var(--green);font-weight:800">6~7배</td>
+                        <td>12배</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">PBR</td>
+                        <td>10.3배</td>
+                        <td style="color:var(--green);font-weight:700">2.3배</td>
+                        <td>3배</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">EV/EBITDA</td>
+                        <td>-</td>
+                        <td class="green">~4배</td>
+                        <td>8배</td>
+                    </tr>
+                </table>
+                <div class="chip">💡 <strong>Forward PER 6~7배</strong> = 역사적으로 극도의 저평가 구간</div>
+            </div>
+            <div class="card">
+                <div class="card-title">🎯 애널리스트 목표가</div>
+                <table>
+                    <tr>
+                        <th>증권사</th>
+                        <th>목표가</th>
+                        <th>비고</th>
+                    </tr>
+                    <tr>
+                        <td class="highlight">SK증권</td>
+                        <td class="green">₩1,500,000</td>
+                        <td>최고 목표가</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">하나증권</td>
+                        <td>₩1,450,000</td>
+                        <td>'26 OP 158조</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">대신증권</td>
+                        <td>₩1,450,000</td>
+                        <td>'26 OP 174조</td>
+                    </tr>
+                    <tr>
+                        <td style="color:var(--accent);font-weight:700">Consensus 평균</td>
+                        <td style="color:var(--accent);font-weight:800;font-size:15px">₩1,256,360</td>
+                        <td class="green">Upside +18.4%</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 3. Technical -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">3</div>
+                <h2 class="section-title">Technical Analysis</h2>
+            </div>
+            <div class="card">
+                <div class="card-title">📈 이동평균 분석 (2026.02.27)</div>
+                <table>
+                    <tr>
+                        <th>MA</th>
+                        <th>가격</th>
+                        <th>Signal</th>
+                    </tr>
+                    <tr>
+                        <td class="highlight">MA5</td>
+                        <td>₩1,072,600</td>
+                        <td><span class="badge-sm badge-sell">🔴 Sell</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">MA10</td>
+                        <td>₩1,070,450</td>
+                        <td><span class="badge-sm badge-sell">🔴 Sell</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">MA20</td>
+                        <td>₩1,050,975</td>
+                        <td><span class="badge-sm badge-buy">🟢 Buy</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">MA50</td>
+                        <td>₩986,520</td>
+                        <td><span class="badge-sm badge-buy">🟢 Buy</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">MA100</td>
+                        <td>₩928,945</td>
+                        <td><span class="badge-sm badge-buy">🟢 Buy</span></td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">MA200</td>
+                        <td>₩865,960</td>
+                        <td><span class="badge-sm badge-buy">🟢 Buy</span></td>
+                    </tr>
+                </table>
+                <div class="chip">📊 <strong>종합: Strong Buy</strong> — 장기 이평선 전체 강세, 단기 소폭 조정</div>
+                <div class="chip">📐 <strong>RSI (14일): 58.9</strong> — 중립~매수, 과매수 아님</div>
+            </div>
+
+            <div class="levels-grid">
+                <div class="level-card support">
+                    <h4>🟢 지지선 (Support)</h4>
+                    <div class="level-item">
+                        <div class="level-price">₩1,068,334</div>
+                        <div class="level-desc">S1 — 1차 지지</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-price">₩1,058,667</div>
+                        <div class="level-desc">S2 — 중간 지지</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-price">₩1,045,334</div>
+                        <div class="level-desc">S3 — 강한 지지</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-price">₩986,520</div>
+                        <div class="level-desc">MA50 동적 지지</div>
+                    </div>
+                </div>
+                <div class="level-card resistance">
+                    <h4>🔴 저항선 (Resistance)</h4>
+                    <div class="level-item">
+                        <div class="level-price">₩1,091,334</div>
+                        <div class="level-desc">R1 — 1차 저항</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-price">₩1,104,667</div>
+                        <div class="level-desc">R2 — 중간 저항</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-price">₩1,114,334</div>
+                        <div class="level-desc">R3 — 강한 저항</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-price">₩1,250,000</div>
+                        <div class="level-desc">목표가 저항</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Investment Thesis -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">4</div>
+                <h2 class="section-title">Investment Thesis</h2>
+            </div>
+            <div class="scenario bull">
+                <div class="scenario-header">
+                    <div class="scenario-title">🟢 Bull Case</div>
+                </div>
+                <ul class="bullet">
+                    <li><strong>HBM 독과점</strong> — HBM4 점유율 70%, 1~2세대 기술 리드</li>
+                    <li><strong>AI 슈퍼사이클</strong> — NVIDIA Rubin/Blackwell GPU에 HBM 탑재량 급증</li>
+                    <li><strong>영업이익률 60%+</strong> — TSMC 능가하는 수익성 달성</li>
+                    <li><strong>극도의 저평가</strong> — Forward PER 6~7배, 글로벌 반도체 대비 최저 수준</li>
+                    <li><strong>서버 메모리 수요</strong> — AI 추론 확대로 기존 DRAM/NAND 동반 성장</li>
+                </ul>
+            </div>
+            <div class="scenario bear">
+                <div class="scenario-header">
+                    <div class="scenario-title">🔴 Bear Case</div>
+                </div>
+                <ul class="bullet">
+                    <li><strong>메모리 사이클 리스크</strong> — 호-불황 반복 가능성</li>
+                    <li><strong>경쟁 심화</strong> — 삼성전자, Micron의 HBM 기술 추격</li>
+                    <li><strong>고객 집중도</strong> — NVIDIA 매출 의존도 높음</li>
+                    <li><strong>중국 리스크</strong> — 미-중 기술 규제 대중국 수출 제한</li>
+                    <li><strong>높은 CAPEX</strong> — 대규모 설비 투자로 FCF 감소 가능</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 5. Risk -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">5</div>
+                <h2 class="section-title">Risk Assessment</h2>
+            </div>
+            <div class="card">
+                <table>
+                    <tr>
+                        <th>리스크</th>
+                        <th>확률</th>
+                        <th>영향</th>
+                        <th>대응</th>
+                    </tr>
+                    <tr>
+                        <td class="highlight">메모리 가격 급락</td>
+                        <td class="green">낮음</td>
+                        <td class="red">높음</td>
+                        <td>HBM 고부가 비중으로 완화</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">HBM 경쟁 심화</td>
+                        <td class="yellow">중간</td>
+                        <td class="yellow">중간</td>
+                        <td>1~2세대 기술 리드 유지</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">대중국 규제</td>
+                        <td class="yellow">중간</td>
+                        <td class="yellow">중간</td>
+                        <td>Non-China 매출 다변화</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">AI 투자 둔화</td>
+                        <td class="green">낮음</td>
+                        <td class="red">높음</td>
+                        <td>장기 AI 성장은 구조적</td>
+                    </tr>
+                    <tr>
+                        <td class="highlight">환율 리스크</td>
+                        <td class="yellow">중간</td>
+                        <td class="green">낮음</td>
+                        <td>달러 표시 매출 헤지</td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+
+        <!-- 6. Conclusion -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-num">6</div>
+                <h2 class="section-title">Conclusion</h2>
+            </div>
+            <div class="exec-summary">
+                <h2>📌 투자 전략</h2>
+                <div class="exec-grid">
+                    <div class="exec-item">
+                        <div class="exec-label">진입 전략</div>
+                        <div class="exec-value" style="font-size:16px;color:var(--cyan)">현재가 ~ ₩1,045,000</div>
+                    </div>
+                    <div class="exec-item">
+                        <div class="exec-label">손절 라인</div>
+                        <div class="exec-value" style="font-size:16px;color:var(--red)">₩985,000</div>
+                    </div>
+                    <div class="exec-item">
+                        <div class="exec-label">투자 기간</div>
+                        <div class="exec-value" style="font-size:16px">6~12개월</div>
+                    </div>
+                </div>
+                <p><strong>핵심 모니터링:</strong> ① HBM4 양산 속도 ② 분기 OPM 60%+ 유지 ③ NVIDIA 차세대 GPU 일정 ④ AI Capex 트렌드</p>
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="section">
+            <div class="disclaimer">
+                <p>본 분석은 공개된 시장 데이터 및 애널리스트 추정치에 기반하며, 투자 결정의 책임은 투자자 본인에게 있습니다. 과거 실적이 미래 수익을 보장하지 않으며, 주식 투자는 원금 손실
+                    위험이 있습니다.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer>Generated by AI Comprehensive Analyst · 2026-02-28 · Trading Skills Dashboard</footer>
+
+</body>
+
+</html>

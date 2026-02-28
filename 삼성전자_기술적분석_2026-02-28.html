@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>삼성전자 (005930) 기술적 분석 리포트 | 2026-02-28</title>
+    <meta name="description" content="삼성전자(005930.KS) 주간 차트 기술적 분석 리포트 - 추세, 지지/저항, 이동평균, 거래량, 시나리오 분석">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0a0e1a;
+            --surface: #111827;
+            --surface2: #1a2237;
+            --border: rgba(255, 255, 255, 0.06);
+            --text: #e2e8f0;
+            --text-dim: #94a3b8;
+            --text-muted: #64748b;
+            --accent: #3b82f6;
+            --accent2: #8b5cf6;
+            --green: #10b981;
+            --green-bg: rgba(16, 185, 129, 0.1);
+            --red: #ef4444;
+            --red-bg: rgba(239, 68, 68, 0.1);
+            --yellow: #f59e0b;
+            --yellow-bg: rgba(245, 158, 11, 0.1);
+            --cyan: #06b6d4;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Noto Sans KR', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.7;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .report-header {
+            background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+            border-bottom: 1px solid var(--border);
+            padding: 48px 0 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .report-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 30% 70%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
+                radial-gradient(circle at 70% 30%, rgba(139, 92, 246, 0.06) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .header-content {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 24px;
+            position: relative;
+        }
+
+        .header-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(59, 130, 246, 0.15);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 24px;
+            padding: 6px 16px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent);
+            letter-spacing: 0.5px;
+            margin-bottom: 20px;
+        }
+
+        .header-badge .dot {
+            width: 6px;
+            height: 6px;
+            background: var(--green);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.4;
+            }
+        }
+
+        .stock-name {
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff, #94a3b8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 8px;
+        }
+
+        .stock-code {
+            font-size: 16px;
+            color: var(--text-dim);
+            font-weight: 400;
+            margin-bottom: 24px;
+        }
+
+        .header-meta {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .meta-item span {
+            color: var(--text-dim);
+            font-weight: 500;
+        }
+
+        /* Main */
+        .report-body {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* Section */
+        .section {
+            margin-bottom: 36px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-number {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .section p {
+            color: var(--text-dim);
+            font-size: 14.5px;
+            margin-bottom: 12px;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: white;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* Level indicators */
+        .levels-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 600px) {
+            .levels-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .level-card {
+            background: var(--surface2);
+            border-radius: 10px;
+            padding: 16px;
+        }
+
+        .level-card h4 {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .level-card.support h4 {
+            color: var(--green);
+        }
+
+        .level-card.resistance h4 {
+            color: var(--red);
+        }
+
+        .level-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 0;
+            font-size: 13.5px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .level-item:last-child {
+            border-bottom: none;
+        }
+
+        .level-price {
+            font-weight: 700;
+            font-size: 14px;
+            min-width: 100px;
+        }
+
+        .support .level-price {
+            color: var(--green);
+        }
+
+        .resistance .level-price {
+            color: var(--red);
+        }
+
+        .level-desc {
+            color: var(--text-muted);
+            font-size: 12.5px;
+        }
+
+        /* Trend indicator */
+        .trend-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .trend-up {
+            background: var(--green-bg);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .trend-down {
+            background: var(--red-bg);
+            color: var(--red);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        /* MA table */
+        .ma-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13.5px;
+        }
+
+        .ma-table th {
+            text-align: left;
+            font-weight: 600;
+            color: var(--text-muted);
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .ma-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-dim);
+        }
+
+        .ma-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .badge-above {
+            display: inline-block;
+            background: var(--green-bg);
+            color: var(--green);
+            padding: 2px 10px;
+            border-radius: 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        /* Scenario cards */
+        .scenario {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .scenario::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+        }
+
+        .scenario.bullish::before {
+            background: var(--green);
+        }
+
+        .scenario.neutral::before {
+            background: var(--yellow);
+        }
+
+        .scenario.bearish::before {
+            background: var(--red);
+        }
+
+        .scenario-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .scenario-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+        }
+
+        .probability {
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .scenario.bullish .probability {
+            color: var(--green);
+        }
+
+        .scenario.neutral .probability {
+            color: var(--yellow);
+        }
+
+        .scenario.bearish .probability {
+            color: var(--red);
+        }
+
+        .scenario p {
+            color: var(--text-dim);
+            font-size: 13.5px;
+            margin-bottom: 10px;
+        }
+
+        .scenario-detail {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-top: 12px;
+        }
+
+        .detail-chip {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--surface2);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 12px;
+            color: var(--text-dim);
+        }
+
+        .detail-chip strong {
+            color: white;
+        }
+
+        /* Summary box */
+        .summary-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08), rgba(139, 92, 246, 0.06));
+            border: 1px solid rgba(59, 130, 246, 0.15);
+            border-radius: 14px;
+            padding: 28px;
+            margin-bottom: 16px;
+        }
+
+        .summary-box h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .key-levels {
+            display: flex;
+            gap: 16px;
+            margin: 16px 0;
+            flex-wrap: wrap;
+        }
+
+        .key-level {
+            flex: 1;
+            min-width: 160px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            padding: 16px;
+            text-align: center;
+        }
+
+        .key-level-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .key-level-label.support {
+            color: var(--green);
+        }
+
+        .key-level-label.resistance {
+            color: var(--red);
+        }
+
+        .key-level-value {
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+        }
+
+        /* Bullet list */
+        .bullet-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .bullet-list li {
+            position: relative;
+            padding: 6px 0 6px 20px;
+            font-size: 13.5px;
+            color: var(--text-dim);
+        }
+
+        .bullet-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 14px;
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Disclaimer */
+        .disclaimer {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            font-size: 12px;
+            color: var(--text-muted);
+            line-height: 1.8;
+        }
+
+        /* Print */
+        @media print {
+            body {
+                background: white;
+                color: #1a1a1a;
+            }
+
+            .report-header {
+                background: #f8f9fa;
+            }
+
+            .stock-name {
+                -webkit-text-fill-color: #1a1a1a;
+            }
+
+            .card,
+            .scenario,
+            .summary-box {
+                border-color: #ddd;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Header -->
+    <header class="report-header">
+        <div class="header-content">
+            <div class="header-badge">
+                <span class="dot"></span>
+                TECHNICAL ANALYSIS REPORT
+            </div>
+            <div class="stock-name">삼성전자</div>
+            <div class="stock-code">005930.KS · KOSPI · Weekly Chart</div>
+            <div class="header-meta">
+                <div class="meta-item">📅 <span>2026-02-28</span></div>
+                <div class="meta-item">⏱️ <span>Weekly Timeframe</span></div>
+                <div class="meta-item">🤖 <span>AI Technical Analyst</span></div>
+                <div class="meta-item">
+                    <span class="trend-indicator trend-up">▲ Uptrend · Strong</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="report-body">
+
+        <!-- 1. Chart Overview -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">1</div>
+                <h2 class="section-title">Chart Overview</h2>
+            </div>
+            <p>2026년 2월 말 기준, 삼성전자는 강력하고 잘 확립된 상승 추세에 있습니다. 지난 1년간 놀라운 랠리를 보인 후 52주 최고가 부근에서 거래되고 있으며, 상당한 강세 모멘텀을 보여주고
+                있습니다.</p>
+        </div>
+
+        <!-- 2. Trend Analysis -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">2</div>
+                <h2 class="section-title">Trend Analysis</h2>
+            </div>
+            <div class="card">
+                <div class="card-title">📈 Current Trend</div>
+                <div style="display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px">
+                    <div class="detail-chip"><strong>방향</strong> Uptrend</div>
+                    <div class="detail-chip"><strong>강도</strong> Strong</div>
+                    <div class="detail-chip"><strong>기간</strong> ~12개월</div>
+                </div>
+                <p>2025년 3월 약 52,500원에서 바닥을 찍은 후, 주가가 4배 이상 상승하여 최근 52주 최고가 219,000원을 기록했습니다. 주간 차트에서 명확하고 지속적인 고점
+                    상승(Higher Highs) 및 저점 상승(Higher Lows) 패턴이 나타나며, 지배적인 매수 압력을 시사합니다.</p>
+            </div>
+        </div>
+
+        <!-- 3. Support & Resistance -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">3</div>
+                <h2 class="section-title">Support & Resistance</h2>
+            </div>
+            <div class="levels-grid">
+                <div class="level-card support">
+                    <h4>🟢 지지선 (Support)</h4>
+                    <div class="level-item">
+                        <div class="level-price">₩200,000</div>
+                        <div class="level-desc">주요 심리적 지지 & 최근 횡보 구간</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-price">₩185,000</div>
+                        <div class="level-desc">이전 저항 → 지지 전환 (20주 이평선)</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-price">₩150,000</div>
+                        <div class="level-desc">주요 횡보 구간의 원거리 지지</div>
+                    </div>
+                </div>
+                <div class="level-card resistance">
+                    <h4>🔴 저항선 (Resistance)</h4>
+                    <div class="level-item">
+                        <div class="level-price">₩219,000</div>
+                        <div class="level-desc">현재 52주 최고가 (즉각적 저항)</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-price">₩225,000</div>
+                        <div class="level-desc">심리적 저항 라운드 넘버</div>
+                    </div>
+                    <div class="level-item">
+                        <div class="level-price">₩250,000</div>
+                        <div class="level-desc">장기 목표 & 심리적 마일스톤</div>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <p>즉각적 과제는 219,000원 고점을 돌파하여 새로운 지지선으로 확립하는 것입니다. 200,000원은 단기적으로 가장 중요한 지지선으로, 이 수준 하방 이탈 시 추세 약화의 첫
+                    신호가 됩니다.</p>
+            </div>
+        </div>
+
+        <!-- 4. Moving Average -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">4</div>
+                <h2 class="section-title">Moving Average Analysis</h2>
+            </div>
+            <div class="card">
+                <table class="ma-table">
+                    <thead>
+                        <tr>
+                            <th>이동평균</th>
+                            <th>Position</th>
+                            <th>Slope</th>
+                            <th>역할</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td style="color:white;font-weight:600">20주 MA</td>
+                            <td><span class="badge-above">▲ Above</span></td>
+                            <td style="color:var(--green)">↗ 가파른 상승</td>
+                            <td>1차 동적 지지선</td>
+                        </tr>
+                        <tr>
+                            <td style="color:white;font-weight:600">50주 MA</td>
+                            <td><span class="badge-above">▲ Above</span></td>
+                            <td style="color:var(--green)">↗ 가파른 상승</td>
+                            <td>중기 추세 확인</td>
+                        </tr>
+                        <tr>
+                            <td style="color:white;font-weight:600">200주 MA</td>
+                            <td><span class="badge-above">▲ Above</span></td>
+                            <td style="color:var(--green)">↗ 상승</td>
+                            <td>장기 상승추세 확인</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="card">
+                <div class="card-title">✨ MA Configuration</div>
+                <ul class="bullet-list">
+                    <li><strong>정배열 (Bullish Alignment)</strong>: 20주 &gt; 50주 &gt; 200주 완벽한 강세 정렬</li>
+                    <li><strong>골든크로스</strong>: 수개월 전 발생, 현재 강한 상승추세 진행 중</li>
+                    <li>20주 이평선이 주요 동적 지지선으로 기능, 풀백 시 일관된 매수 기회 제공</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 5. Volume -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">5</div>
+                <h2 class="section-title">Volume Analysis</h2>
+            </div>
+            <div class="card">
+                <div class="card-title">📊 거래량 동향</div>
+                <ul class="bullet-list">
+                    <li>1년간의 상승추세 동안 전반적으로 강력하고 지지적인 거래량</li>
+                    <li>상승 구간에서 거래량 증가, 횡보 구간에서 감소 → <strong>건강한 추세의 전형</strong></li>
+                    <li>신고가 돌파 시 높은 거래량 동반 → 상승 강도 확인</li>
+                    <li>최근 52주 고가 접근 시 약간의 거래량 감소 → 단기 횡보 가능성 시사</li>
+                    <li>현재 주요 약세 거래량 다이버전스 없음</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 6. Chart Patterns -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">6</div>
+                <h2 class="section-title">Chart Patterns & Price Action</h2>
+            </div>
+            <div class="card">
+                <div class="card-title">📐 식별된 패턴</div>
+                <ul class="bullet-list">
+                    <li><strong>상승 채널 (Ascending Channel)</strong>: 지난 1년간 잘 정의된 상승 채널 내에서 거래. 현재 채널 상단 경계 테스트 중</li>
+                    <li><strong>강세 캔들스틱</strong>: 주간 차트에서 긴 양봉 우세. 풀백은 작은 음봉이나 긴 아래꼬리(망치형)로 나타나며 매수자 우위 확인</li>
+                    <li>219,000원 고가에서의 최근 소폭 풀백은 강한 상승추세 내 정상적 반응</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 7. Market Assessment -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">7</div>
+                <h2 class="section-title">Market Assessment</h2>
+            </div>
+            <div class="card">
+                <div class="card-title">🎯 핵심 관찰</div>
+                <ul class="bullet-list">
+                    <li><strong>추세의 강도와 지속 기간</strong>이 가장 지배적인 요인</li>
+                    <li>52주 최고가 부근의 <strong>중요한 변곡점</strong>에서 추세 지속 여부 테스트 중</li>
+                    <li><strong>20주 이평선(~185,000원)</strong>이 핵심 단기 추세 지표 및 지지선</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 8. Scenarios -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">8</div>
+                <h2 class="section-title">Scenario Analysis</h2>
+            </div>
+
+            <div class="scenario bullish">
+                <div class="scenario-header">
+                    <div class="scenario-title">🟢 Scenario 1: 강세 지속 & 돌파</div>
+                    <div class="probability">60%</div>
+                </div>
+                <p>짧은 휴식 또는 소폭 풀백 후, 219,000원 저항을 돌파하고 상승을 이어갑니다.</p>
+                <ul class="bullet-list" style="margin-bottom:12px">
+                    <li>1차 추세가 강력한 강세</li>
+                    <li>이동평균 완벽한 강세 정렬</li>
+                    <li>거래량이 추세를 확인</li>
+                </ul>
+                <div class="scenario-detail">
+                    <div class="detail-chip">🎯 <strong>목표가</strong> ₩230,000 → ₩250,000</div>
+                    <div class="detail-chip">🚫 <strong>무효화</strong> 주간 종가 &lt; ₩200,000</div>
+                </div>
+            </div>
+
+            <div class="scenario neutral">
+                <div class="scenario-header">
+                    <div class="scenario-title">🟡 Scenario 2: 횡보 / 소폭 풀백</div>
+                    <div class="probability">30%</div>
+                </div>
+                <p>약간 과도하게 확장되어 횡보 조정 국면에 진입하거나, 20주 이평선까지 풀백 후 상승 재개합니다.</p>
+                <ul class="bullet-list" style="margin-bottom:12px">
+                    <li>상승 채널 상단 접근</li>
+                    <li>고점 부근 거래량 소폭 감소</li>
+                    <li>강한 상승 후 자연스러운 차익실현</li>
+                </ul>
+                <div class="scenario-detail">
+                    <div class="detail-chip">🎯 <strong>풀백 구간</strong> ₩200,000 ~ ₩185,000</div>
+                    <div class="detail-chip">🚫 <strong>무효화</strong> 종가 &gt; ₩220,000 또는 &lt; ₩180,000</div>
+                </div>
+            </div>
+
+            <div class="scenario bearish">
+                <div class="scenario-header">
+                    <div class="scenario-title">🔴 Scenario 3: 추세 소진 & 심층 조정</div>
+                    <div class="probability">10%</div>
+                </div>
+                <p>돌파 실패 후, 수개월 만에 처음으로 20주 이평선을 하회하는 심층 조정이 발생합니다.</p>
+                <ul class="bullet-list" style="margin-bottom:12px">
+                    <li>역사적으로 고평가 상태, 급격한 랠리로 급락 취약</li>
+                    <li>대규모 시장 전반 촉매가 트리거 가능</li>
+                </ul>
+                <div class="scenario-detail">
+                    <div class="detail-chip">🎯 <strong>하방 목표</strong> ₩170,000 → ₩150,000</div>
+                    <div class="detail-chip">🚫 <strong>무효화</strong> 주간 종가 &gt; ₩219,000</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Summary -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">9</div>
+                <h2 class="section-title">Summary</h2>
+            </div>
+            <div class="summary-box">
+                <h3>📌 Most Likely Outcome</h3>
+                <p>가장 유력한 시나리오는 짧은 횡보 조정 후 강력한 상승추세가 지속되는 것입니다. 현재 기술적 증거를 감안할 때, 사상 최고가 돌파가 유의미한 반전보다 가능성이 높습니다.</p>
+                <div class="key-levels">
+                    <div class="key-level">
+                        <div class="key-level-label support">Critical Support</div>
+                        <div class="key-level-value" style="color:var(--green)">₩200,000</div>
+                    </div>
+                    <div class="key-level">
+                        <div class="key-level-label resistance">Critical Resistance</div>
+                        <div class="key-level-value" style="color:var(--red)">₩219,000</div>
+                    </div>
+                </div>
+                <h3>⚠️ Risk Considerations</h3>
+                <p>주요 위험은 추세가 성숙하고 일부 지표에서 "과매수" 상태로, 급격하지만 일시적인 풀백에 취약할 수 있다는 점입니다. 이 분석은 거시경제 변화나 개별 기업 뉴스에 의한 추세 변화를
+                    고려하지 않습니다.</p>
+            </div>
+        </div>
+
+        <!-- 10. Disclaimer -->
+        <div class="section">
+            <div class="section-header">
+                <div class="section-number">10</div>
+                <h2 class="section-title">Disclaimer</h2>
+            </div>
+            <div class="disclaimer">
+                <p>이 분석은 순수하게 기술적 차트 데이터에 기반하며, 펀더멘털 요인, 뉴스 또는 시장 심리를 고려하지 않습니다. 잠재적 시나리오에 대한 확률적 평가이며, 예측이나 투자 추천이
+                    아닙니다. 모든 확률은 기술적 요인에 기반한 추정치로 새로운 데이터가 나타남에 따라 변경될 수 있습니다.</p>
+            </div>
+        </div>
+
+    </main>
+
+    <footer
+        style="text-align:center;padding:24px;color:var(--text-muted);font-size:12px;border-top:1px solid var(--border)">
+        Generated by AI Technical Analyst · 2026-02-28 · Trading Skills Dashboard
+    </footer>
+
+</body>
+
+</html>
